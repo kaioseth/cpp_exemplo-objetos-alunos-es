@@ -4,7 +4,7 @@
 using namespace std;
 
 int main() {
-    Pessoa p;
+    Pessoa pessoa;
 
     string cpf, nome, email, senha;
     int idade;
@@ -27,25 +27,28 @@ int main() {
 
     cout << "Status (1 = Ativo | 0 = Inativo): ";
     cin >> status;
+    if( status < 0 || status > 1){
+        cout << "Valor inválido, permissível apenas 1 para Ativo ou 0 para Inativo!" << endl;
+    }
 
-    p.setCpf(cpf);
-    p.setNome(nome);
-    p.setEmail(email);
-    p.setSenha(senha);
-    p.setIdade(idade);
-    p.setStatus(status);
+    pessoa.setCpf(cpf);
+    pessoa.setNome(nome);
+    pessoa.setEmail(email);
+    pessoa.setSenha(senha);
+    pessoa.setIdade(idade);
+    pessoa.setStatus(status);
 
     cout << endl;
     cout << "--- DADOS DA PESSOA ---" << endl;
-    cout << "CPF: " << p.getCpf() << endl;
-    cout << "Nome: " << p.getNome() << endl;
-    cout << "Email: " << p.getEmail() << endl;
-    cout << "Senha: " << p.getSenha() << endl;
-    cout << "Idade: " << p.getIdade() << endl;
-    cout << "Status: " << (p.getStatus() ? "Ativo" : "Inativo") << endl;
+    cout << "CPF: " << pessoa.getCpf() << endl;
+    cout << "Nome: " << pessoa.getNome() << endl;
+    cout << "Email: " << pessoa.getEmail() << endl;
+    cout << "Senha: " << pessoa.getSenha() << endl;
+    cout << "Idade: " << pessoa.getIdade() << endl;
+    cout << "Status: " << (pessoa.getStatus() ? "Ativo" : "Inativo") << endl;
     cout << endl;
 
-    if (p.ehMaiorDeIdade()) {
+    if (pessoa.ehMaiorDeIdade()) {
         cout << "Pessoa é MAIOR de idade" << endl;
     } else {
         cout << "Pessoa é MENOR de idade" << endl;
